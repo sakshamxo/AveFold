@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saksham Soni — Full-Stack Engineer</title>
+  <meta name="description" content="Saksham Soni is a Full-Stack Engineer building fast, accessible web apps from database to UI with React, Node.js and TypeScript.">
+  <script>
+    const root = document.documentElement;
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    let choice;
+    try { choice = localStorage.getItem('theme'); } catch {}
+    if (choice !== 'dark' && choice !== 'light') choice = null;
+    root.dataset.theme = choice || (systemTheme.matches ? 'dark' : 'light');
+  </script>
+  <style>
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --page: #eaf1fa;
+      --card: #fff;
+      --ink: #101e39;
+      --body: #43536d;
+      --accent: #2554bd;
+      --chip: #edf3ff;
+      --chip-text: #23478c;
+      --line: #dce5f1;
+      --action: #2456d7;
+      --hover: #1944b3;
+      --on-action: #fff;
+      --focus: #943600;
+      --shadow: #1b41761c;
+      --sky: #80bafa;
+      --horizon: #ffe8ca;
+      --orb: #fff9dd;
+      --mist: #ffffff80;
+      --far: #89abe7;
+      --middle: #507fd4;
+      --near: #264faa;
+      --avatar: #142e65;
+      --initials: #fff;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #090f1e;
+      --card: #141f34;
+      --ink: #f4f7ff;
+      --body: #becce2;
+      --accent: #99bcff;
+      --chip: #22385c;
+      --chip-text: #d1e3ff;
+      --line: #324360;
+      --action: #98baff;
+      --hover: #b4ceff;
+      --on-action: #0c203f;
+      --focus: #ffcc78;
+      --shadow: #0006;
+      --sky: #101942;
+      --horizon: #957fc8;
+      --orb: #e4eeff;
+      --mist: #cbd9ff40;
+      --far: #4b589d;
+      --middle: #293e80;
+      --near: #17295a;
+      --avatar: #c1d7ff;
+      --initials: #142e65;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 400 clamp(1rem, .95rem + .25vw, 1.0625rem)/1.55 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    main {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 1rem;
+      grid-template-columns: minmax(0, 1fr);
+      padding: 1.5rem 1rem;
+    }
+    article {
+      --pad: clamp(1.25rem, 6vw, 2rem);
+      --size: clamp(5.5rem, 23vw, 6.25rem);
+      width: 100%;
+      max-width: 26.25rem;
+      text-align: center;
+      border-radius: 1.75rem;
+      background: var(--card);
+      box-shadow: 0 1.5rem 4rem var(--shadow), 0 .25rem .75rem var(--shadow);
+    }
+    .landscape {
+      height: clamp(7.5rem, 33vw, 9rem);
+      position: relative;
+      overflow: hidden;
+      border-radius: inherit;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      background: linear-gradient(var(--sky), var(--horizon) 85%);
+    }
+    .orb {
+      position: absolute;
+      top: 21%;
+      left: 21%;
+      width: 11%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--orb);
+      box-shadow: 0 0 2rem var(--orb);
+    }
+    [data-theme="dark"] .orb {
+      background: none;
+      box-shadow: inset .65rem -.3rem var(--orb);
+    }
+    .sky-lines {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .sky-lines::before, .sky-lines::after {
+      content: "";
+      position: absolute;
+      left: -32%;
+      top: 18%;
+      width: 19%;
+      --travel: calc(147% / .19);
+      will-change: transform;
+      height: .25rem;
+      border-radius: 100%;
+      background: var(--mist);
+      box-shadow: 1.25rem .4rem var(--mist), -.75rem .8rem var(--mist);
+    }
+    .sky-lines::after { top: 34%; width: 14%; --travel: calc(147% / .14); }
+    .ridge { position: absolute; inset: 0; }
+    .far {
+      background: var(--far);
+      clip-path: polygon(0 44%, 9% 54%, 16% 45%, 23% 53%, 33% 39%, 37% 42%, 44% 31%, 55% 50%, 59% 47%, 66% 55%, 77% 39%, 90% 57%, 100% 52%, 100% 100%, 0 100%);
+    }
+    .middle {
+      background: var(--middle);
+      clip-path: polygon(0 35%, 7% 49%, 10% 50%, 20% 68%, 29% 61%, 41% 74%, 52% 59%, 57% 63%, 68% 48%, 72% 50%, 77% 44%, 86% 60%, 100% 40%, 100% 100%, 0 100%);
+    }
+    .near {
+      background: var(--near);
+      clip-path: polygon(0 60%, 6% 64%, 14% 77%, 19% 76%, 33% 94%, 46% 89%, 56% 92%, 73% 69%, 78% 72%, 88% 55%, 92% 54%, 100% 42%, 100% 100%, 0 100%);
+    }
+    button, a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .625rem;
+      font: inherit;
+      cursor: pointer;
+    }
+    button { border: 0; padding: 0; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #theme {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      min-width: 44px;
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 .2rem .75rem var(--shadow);
+    }
+    #theme:hover { background: var(--chip); }
+    [data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
+    .profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 var(--pad) .625rem;
+    }
+    .avatar {
+      position: relative;
+      width: var(--size);
+      aspect-ratio: 1;
+      margin-top: calc(var(--size) * -.5);
+      display: grid;
+      place-items: center;
+      border: .32rem solid var(--card);
+      border-radius: 50%;
+      background: var(--avatar);
+      color: var(--initials);
+      font-size: calc(var(--size) * .37);
+      font-weight: 700;
+      letter-spacing: -.055em;
+    }
+    h1, p, ul { margin: 0; max-width: 100%; }
+    h1 {
+      margin-top: .875rem;
+      font-size: clamp(1.875rem, 7vw, 2.25rem);
+      line-height: 1.15;
+      letter-spacing: -.045em;
+    }
+    .role { margin-top: .25rem; color: var(--accent); font-weight: 600; }
+    .bio { margin-top: 1rem; color: var(--body); text-wrap: balance; }
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .5rem;
+      padding: 0;
+      margin-top: 1.25rem;
+      list-style: none;
+    }
+    li { min-width: 0; max-width: 100%; }
+    .skill {
+      max-width: 100%;
+      background: var(--chip);
+      color: var(--chip-text);
+      font: 600 clamp(.78rem, 2.8vw, .875rem)/1.5 ui-monospace, Consolas, monospace;
+      padding: .375rem .75rem;
+      border-radius: .625rem;
+    }
+    .skill[aria-expanded="true"] {
+      background: var(--action);
+      color: var(--on-action);
+    }
+    .skill:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+    .message-slot, .hint {
+      color: var(--body);
+      font-size: .875rem;
+      text-align: center;
+      text-wrap: balance;
+    }
+    /* Stack the live message over invisible samples so wrapping sets the height. */
+    .message-slot {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      width: 100%;
+      margin-top: .5rem;
+    }
+    .message-slot > * { grid-area: 1 / 1; }
+    .message-slot > span { visibility: hidden; }
+    .copy-slot { font-weight: 600; }
+    #status { color: var(--accent); font-weight: 600; }
+    footer {
+      width: 100%;
+      margin-top: .5rem;
+      padding-top: .5rem;
+      border-top: 1px solid var(--line);
+    }
+    a {
+      max-width: 100%;
+      color: var(--body);
+      font-size: clamp(.925rem, 3vw, 1rem);
+      text-decoration: none;
+      border-radius: .25rem;
+    }
+    a:hover { text-decoration: underline; text-underline-offset: .2em; }
+    #copy {
+      width: 100%;
+      min-height: 3rem;
+      padding: .625rem;
+      margin-top: .75rem;
+      border-radius: .875rem;
+      background: var(--action);
+      color: var(--on-action);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    #copy:hover { background: var(--hover); }
+    .buffer { position: fixed; top: 0; left: 0; opacity: 0; pointer-events: none; }
+    button { touch-action: manipulation; }
+    button:active { box-shadow: inset 0 0 0 2px currentColor; }
+    @keyframes sun-drift {
+      from { transform: translate(-24%, 8%); }
+      to { transform: translate(32%, -26%); }
+    }
+    @keyframes breeze {
+      from { transform: translateX(0); }
+      to { transform: translateX(var(--travel)); }
+    }
+    @keyframes ridge-drift {
+      from { transform: translateX(-2%) scaleX(1.06); }
+      to { transform: translateX(2%) scaleX(1.06); }
+    }
+    @keyframes tap {
+      0% { scale: 1; }
+      35% { scale: .94; }
+      75% { scale: 1.025; }
+      100% { scale: 1; }
+    }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(.25rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .orb { animation: sun-drift 10s ease-in-out infinite alternate; }
+      .sky-lines::before { animation: breeze 28s linear -16s infinite; }
+      .sky-lines::after { animation: breeze 20s linear -6s infinite; }
+      .far { animation: ridge-drift 15s ease-in-out infinite alternate; }
+      .middle { animation: ridge-drift 12s ease-in-out infinite alternate-reverse; }
+      #detail:not(:empty), #status:not(:empty) { animation: reveal 180ms ease-out; }
+      body, article, .avatar, .role, .bio, li, footer, button, a, .ridge, .orb {
+        transition: background-color 200ms, color 200ms, border-color 200ms, box-shadow 200ms;
+      }
+      button, button svg {
+        transition: background-color 200ms, color 200ms, box-shadow 200ms, transform 160ms ease-out;
+      }
+      button.tapped { animation: tap 260ms ease-out; }
+      .skill[aria-expanded="true"] { transform: translateY(-2px); }
+      @media (hover: hover) and (pointer: fine) {
+        .skill:hover, #copy:hover { transform: translateY(-2px); }
+        #copy:hover svg { transform: rotate(-9deg); }
+        #theme:hover svg { transform: rotate(18deg); }
+        article {
+          transform: perspective(1000px) rotate3d(var(--axis-x, 0), var(--axis-y, 1), 0, var(--angle, 0deg));
+          transition: transform 350ms ease-out, background-color 200ms, color 200ms, box-shadow 200ms;
+        }
+        article.tilting { transition-duration: 120ms, 200ms, 200ms, 200ms; }
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article aria-labelledby="name">
+      <div class="landscape">
+        <span class="orb"></span>
+        <span class="sky-lines" aria-hidden="true"></span>
+        <span class="ridge far"></span>
+        <span class="ridge middle"></span>
+        <span class="ridge near"></span>
+        <button id="theme" type="button" aria-label="Switch to dark theme" aria-pressed="false" aria-keyshortcuts="t">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+          </svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </svg>
+        </button>
+      </div>
+      <div class="profile">
+        <div class="avatar" aria-hidden="true">SS</div>
+        <h1 id="name">Saksham Soni</h1>
+        <p class="role">Full-Stack Engineer</p>
+        <p class="bio">I build fast, accessible web apps from database to UI.</p>
+        <ul aria-label="Skills">
+          <li><button type="button" class="skill" aria-expanded="false" aria-controls="detail" data-detail="Component design, hooks, performance tuning">React</button></li>
+          <li><button type="button" class="skill" aria-expanded="false" aria-controls="detail" data-detail="REST APIs, Express, background jobs">Node.js</button></li>
+          <li><button type="button" class="skill" aria-expanded="false" aria-controls="detail" data-detail="Strict types shared across frontend and backend">TypeScript</button></li>
+        </ul>
+        <div class="message-slot">
+          <p id="detail" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <footer>
+          <a href="mailto:msakshams24@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="4.5" width="20" height="15" rx="3"/>
+              <path d="m3 6 9 7 9-7"/>
+            </svg>
+            <span id="email">msakshams24@gmail.com</span>
+          </a>
+          <button id="copy" type="button" aria-label="Copy email">
+            <span class="label"><svg viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:middle;margin-right:.5rem">
+              <rect x="8" y="8" width="13" height="13" rx="2.5"/>
+              <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>
+            </svg>Copy email</span>
+          </button>
+          <div class="message-slot copy-slot">
+            <p id="status" aria-live="polite" aria-atomic="true"></p>
+            <span aria-hidden="true">Copied!</span>
+            <span aria-hidden="true">Press Ctrl+C to copy</span>
+            <span aria-hidden="true">Press Cmd+C to copy</span>
+          </div>
+        </footer>
+      </div>
+    </article>
+    <p class="hint">Press T to toggle theme</p>
+  </main>
+  <script>
+    const themeButton = document.getElementById('theme');
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      const dark = theme === 'dark';
+      themeButton.setAttribute('aria-pressed', String(dark));
+      themeButton.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+    setTheme(root.dataset.theme);
+    systemTheme.addEventListener('change', event => {
+      if (!choice) setTheme(event.matches ? 'dark' : 'light');
+    });
+    themeButton.addEventListener('click', () => {
+      choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(choice);
+      try { localStorage.setItem('theme', choice); } catch {}
+    });
+
+    const detail = document.getElementById('detail');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelectorAll('button').forEach(button => {
+      function animatePress() {
+        if (reducedMotion.matches) return;
+        button.classList.remove('tapped');
+        void button.offsetWidth;
+        button.classList.add('tapped');
+      }
+      button.addEventListener('pointerdown', animatePress);
+      button.addEventListener('click', event => {
+        if (event.detail === 0) animatePress();
+      });
+      button.addEventListener('animationend', () => button.classList.remove('tapped'));
+    });
+    let openSkill = null;
+    function setSkill(skill) {
+      openSkill?.setAttribute('aria-expanded', 'false');
+      openSkill = skill;
+      openSkill?.setAttribute('aria-expanded', 'true');
+      detail.textContent = openSkill?.dataset.detail || '';
+    }
+    document.querySelectorAll('.skill').forEach(skill => {
+      const sample = document.createElement('span');
+      sample.setAttribute('aria-hidden', 'true');
+      sample.textContent = skill.dataset.detail;
+      detail.parentElement.append(sample);
+      skill.addEventListener('click', () => setSkill(skill === openSkill ? null : skill));
+    });
+    document.addEventListener('keydown', event => {
+      if (event.defaultPrevented || event.isComposing) return;
+      if (event.key === 'Escape' && openSkill) setSkill(null);
+      if (event.key.toLowerCase() !== 't' || event.repeat || event.ctrlKey ||
+          event.metaKey || event.altKey || event.target.isContentEditable ||
+          event.target.closest('input, textarea, select, [role="textbox"]')) return;
+      themeButton.click();
+    });
+
+    const card = document.querySelector('article');
+    const tiltAllowed = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    function flattenCard() {
+      card.classList.remove('tilting');
+      card.style.setProperty('--angle', '0deg');
+    }
+    function tiltCard(event) {
+      if (event.pointerType === 'touch') return;
+      const bounds = card.getBoundingClientRect();
+      const x = 2 * (event.clientX - bounds.left) / bounds.width - 1;
+      const y = 2 * (event.clientY - bounds.top) / bounds.height - 1;
+      card.classList.add('tilting');
+      card.style.setProperty('--axis-x', -y);
+      card.style.setProperty('--axis-y', x);
+      card.style.setProperty('--angle', Math.min(6, Math.hypot(x, y) * 6) + 'deg');
+    }
+    function syncTilt() {
+      if (tiltAllowed.matches) {
+        card.addEventListener('pointermove', tiltCard);
+      } else {
+        card.removeEventListener('pointermove', tiltCard);
+        flattenCard();
+      }
+    }
+    card.addEventListener('pointerleave', flattenCard);
+    card.addEventListener('pointercancel', flattenCard);
+    tiltAllowed.addEventListener('change', syncTilt);
+    syncTilt();
+
+    const email = document.getElementById('email');
+    const copyButton = document.getElementById('copy');
+    const feedback = document.getElementById('status');
+    let timer;
+    let attempt = 0;
+
+    function legacyCopy(text) {
+      const buffer = document.createElement('textarea');
+      buffer.value = text;
+      buffer.className = 'buffer';
+      buffer.readOnly = true;
+      document.body.append(buffer);
+      try {
+        buffer.focus({ preventScroll: true });
+        buffer.select();
+        return document.execCommand('copy');
+      } catch {
+        return false;
+      } finally {
+        buffer.remove();
+        copyButton.focus({ preventScroll: true });
+      }
+    }
+
+    function showMessage(message, duration) {
+      clearTimeout(timer);
+      feedback.textContent = message;
+      if (message) timer = setTimeout(() => { feedback.textContent = ''; }, duration);
+    }
+
+    copyButton.addEventListener('click', async () => {
+      const current = ++attempt;
+      showMessage('');
+      try {
+        await navigator.clipboard.writeText(email.textContent);
+      } catch {
+        if (current !== attempt) return;
+        if (!legacyCopy(email.textContent)) {
+          const range = document.createRange();
+          range.selectNodeContents(email);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          const modifier = /Mac/i.test(navigator.userAgent) ? 'Cmd' : 'Ctrl';
+          showMessage('Press ' + modifier + '+C to copy', 4000);
+          return;
+        }
+      }
+      if (current !== attempt) return;
+      showMessage('Copied!', 2000);
+    });
+  </script>
+</body>
+</html>
